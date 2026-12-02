@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	  APIHUB 오퍼월 iOS 코어의 Privacy Manifest — xcframework 의 각 ApihubOfferwallSDK.framework 안에 들어간다(project.yml 의 리소스).
+	  · 광고 식별자(IDFA): ATT 허용 + 오퍼월 화면의 동의 뒤에만 읽어(브리지 getAdId) APIHUB 로 보낸다. 광고 성과 측정 · 리워드 대조에 쓰여 추적에 해당한다.
+	  · 🔴 NSPrivacyTrackingDomains 에 오퍼월 · API 도메인을 넣지 않는다 — 넣으면 ATT 를 허용하지 않은 회원은 오퍼월 자체가 막힌다(ATT 는 이용 조건이 아니다).
+	  · 필수 사유 API(System boot time): 단조 시계(연타 판정 · 외부에서 돌아오기까지 걸린 시간) — 35F9.1(앱 안에서 이벤트 사이 시간 측정).
+	    지금은 systemUptime 대신 clock_gettime(CLOCK_MONOTONIC) 을 쓰지만(MonotonicClock) 같은 용도라 선언은 남겨 둔다.
+	  · 필수 사유 API(User defaults): 서버 SDK 정책(GET /api/v2/sdk/policy)의 마지막 응답 · 받은 시각을 SDK 전용 suite(biz.apihub.offerwall.sdk)에
+	    보관한다(SdkPolicy.swift — UserDefaultsSdkPolicyStore). 이 앱 안에서 SDK 가 쓴 값을 SDK 가 읽을 뿐 App Group · 다른 앱과 나누지 않는다 — CA92.1.
+	  수집 목적 분류는 App Store Connect 의 정의로 매체사가 최종 확인한다(연동 가이드 iOS 6장).
+	-->
+	<key>NSPrivacyTracking</key>
+	<true/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeDeviceID</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeThirdPartyAdvertising</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategorySystemBootTime</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>35F9.1</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>
