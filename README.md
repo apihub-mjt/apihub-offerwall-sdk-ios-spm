@@ -3,7 +3,7 @@
 APIHUB 오퍼월 v2 iOS SDK 의 Swift Package Manager 배포본입니다. 미리 빌드한 `ApihubOfferwallSDK.xcframework` 가 들어 있습니다.
 (Prebuilt XCFramework distribution of the APIHUB Offerwall v2 iOS SDK.)
 
-- 현재 버전: `1.0.0-beta.1`
+- 현재 버전: `1.0.0-beta.2`
 - 지원: iOS 15 이상
 - 이 저장소는 자동 배포 전용입니다. 직접 수정하지 않으며, 한 번 올린 태그는 옮기거나 지우지 않습니다.
 
@@ -12,7 +12,7 @@ APIHUB 오퍼월 v2 iOS SDK 의 Swift Package Manager 배포본입니다. 미리
 Xcode › File › Add Package Dependencies 에 이 저장소 주소를 넣거나, `Package.swift` 에 다음과 같이 적습니다.
 
 ```swift
-.package(url: "https://github.com/apihub-mjt/apihub-offerwall-sdk-ios-spm", exact: "1.0.0-beta.1"),
+.package(url: "https://github.com/apihub-mjt/apihub-offerwall-sdk-ios-spm", exact: "1.0.0-beta.2"),
 ```
 
 ```swift

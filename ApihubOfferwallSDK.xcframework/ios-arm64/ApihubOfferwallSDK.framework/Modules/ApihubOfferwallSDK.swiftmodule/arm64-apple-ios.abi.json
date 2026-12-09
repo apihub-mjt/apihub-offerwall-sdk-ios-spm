@@ -4602,6 +4602,13 @@
       },
       {
         "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "ApihubOfferwallSDK"
+      },
+      {
+        "kind": "Import",
         "name": "UIKit",
         "printedName": "UIKit",
         "declKind": "Import",
@@ -4740,14 +4747,14 @@
     {
       "filePath": "\/Users\/apihub-macmini\/actions-runner\/_work\/apihub-offerwall-sdk\/apihub-offerwall-sdk\/ios\/ApihubOfferwallSDK\/Sources\/ApihubOfferwallSDK\/ApihubOfferwall.swift",
       "kind": "BooleanLiteral",
-      "offset": 5224,
+      "offset": 5449,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/apihub-macmini\/actions-runner\/_work\/apihub-offerwall-sdk\/apihub-offerwall-sdk\/ios\/ApihubOfferwallSDK\/Sources\/ApihubOfferwallSDK\/ApihubOfferwall.swift",
       "kind": "IntegerLiteral",
-      "offset": 20421,
+      "offset": 20742,
       "length": 1,
       "value": "0"
     },
@@ -5205,6 +5212,27 @@
       "offset": 1189,
       "length": 70,
       "value": "[\"javascript\", \"vbscript\", \"data\", \"file\", \"content\", \"about\", \"blob\"]"
+    },
+    {
+      "filePath": "\/Users\/apihub-macmini\/actions-runner\/_work\/apihub-offerwall-sdk\/apihub-offerwall-sdk\/ios\/ApihubOfferwallSDK\/Sources\/ApihubOfferwallSDK\/Internal\/InstallId.swift",
+      "kind": "StringLiteral",
+      "offset": 772,
+      "length": 20,
+      "value": "\"ApihubOfferwallSDK\""
+    },
+    {
+      "filePath": "\/Users\/apihub-macmini\/actions-runner\/_work\/apihub-offerwall-sdk\/apihub-offerwall-sdk\/ios\/ApihubOfferwallSDK\/Sources\/ApihubOfferwallSDK\/Internal\/InstallId.swift",
+      "kind": "StringLiteral",
+      "offset": 819,
+      "length": 12,
+      "value": "\"install_id\""
+    },
+    {
+      "filePath": "\/Users\/apihub-macmini\/actions-runner\/_work\/apihub-offerwall-sdk\/apihub-offerwall-sdk\/ios\/ApihubOfferwallSDK\/Sources\/ApihubOfferwallSDK\/Internal\/InstallId.swift",
+      "kind": "BooleanLiteral",
+      "offset": 3423,
+      "length": 5,
+      "value": "false"
     },
     {
       "filePath": "\/Users\/apihub-macmini\/actions-runner\/_work\/apihub-offerwall-sdk\/apihub-offerwall-sdk\/ios\/ApihubOfferwallSDK\/Sources\/ApihubOfferwallSDK\/Web\/JsDialogGate.swift",
@@ -5792,7 +5820,7 @@
       "kind": "StringLiteral",
       "offset": 212,
       "length": 14,
-      "value": "\"1.0.0-beta.1\""
+      "value": "\"1.0.0-beta.2\""
     },
     {
       "filePath": "\/Users\/apihub-macmini\/actions-runner\/_work\/apihub-offerwall-sdk\/apihub-offerwall-sdk\/ios\/ApihubOfferwallSDK\/Sources\/ApihubOfferwallSDK\/SdkVersion.swift",

@@ -10,6 +10,9 @@
 	    지금은 systemUptime 대신 clock_gettime(CLOCK_MONOTONIC) 을 쓰지만(MonotonicClock) 같은 용도라 선언은 남겨 둔다.
 	  · 필수 사유 API(User defaults): 서버 SDK 정책(GET /api/v2/sdk/policy)의 마지막 응답 · 받은 시각을 SDK 전용 suite(biz.apihub.offerwall.sdk)에
 	    보관한다(SdkPolicy.swift — UserDefaultsSdkPolicyStore). 이 앱 안에서 SDK 가 쓴 값을 SDK 가 읽을 뿐 App Group · 다른 앱과 나누지 않는다 — CA92.1.
+	  · SDK 설치 ID(getContext.installId): SDK 가 처음 실행 때 만든 무작위 UUID(기기 값에서 뽑지 않음 · 광고 ID 와 잇지 않음 · 백업 제외 파일 — 앱을 지우면 새로).
+	    부정 참여 방지에 쓰여 DeviceID 의 목적에 AppFunctionality(Apple 정의에 부정 방지 포함)를 더했다. 추적(Tracking)이 아니다.
+	  · 기기 무결성 참고 신호(시뮬레이터 · 탈옥 · 디버거 — 예/아니요 셋): 진단 · 부정 참여 방지용이라 OtherDiagnosticData(Linked · Tracking 아님 · AppFunctionality)로 적었다.
 	  수집 목적 분류는 App Store Connect 의 정의로 매체사가 최종 확인한다(연동 가이드 iOS 6장).
 	-->
 	<key>NSPrivacyTracking</key>
@@ -28,6 +31,19 @@
 			<key>NSPrivacyCollectedDataTypePurposes</key>
 			<array>
 				<string>NSPrivacyCollectedDataTypePurposeThirdPartyAdvertising</string>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeOtherDiagnosticData</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
 			</array>
 		</dict>
 	</array>
