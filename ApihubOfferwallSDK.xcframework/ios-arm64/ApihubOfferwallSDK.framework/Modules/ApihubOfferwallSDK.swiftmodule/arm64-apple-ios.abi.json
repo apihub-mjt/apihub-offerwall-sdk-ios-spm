@@ -4609,6 +4609,13 @@
       },
       {
         "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "ApihubOfferwallSDK"
+      },
+      {
+        "kind": "Import",
         "name": "UIKit",
         "printedName": "UIKit",
         "declKind": "Import",
@@ -4923,20 +4930,20 @@
       "filePath": "\/Users\/apihub-macmini\/actions-runner\/_work\/apihub-offerwall-sdk\/apihub-offerwall-sdk\/ios\/ApihubOfferwallSDK\/Sources\/ApihubOfferwallSDK\/Bridge\/BridgeCallNames.swift",
       "kind": "Array",
       "offset": 869,
-      "length": 50,
-      "value": "[\"close\", \"openExternal\", \"getContext\", \"getAdId\"]"
+      "length": 60,
+      "value": "[\"close\", \"openExternal\", \"getContext\", \"getAdId\", \"haptic\"]"
     },
     {
       "filePath": "\/Users\/apihub-macmini\/actions-runner\/_work\/apihub-offerwall-sdk\/apihub-offerwall-sdk\/ios\/ApihubOfferwallSDK\/Sources\/ApihubOfferwallSDK\/Bridge\/BridgeCallNames.swift",
       "kind": "StringLiteral",
-      "offset": 952,
+      "offset": 962,
       "length": 18,
       "value": "\"v1.onHistoryBack\""
     },
     {
       "filePath": "\/Users\/apihub-macmini\/actions-runner\/_work\/apihub-offerwall-sdk\/apihub-offerwall-sdk\/ios\/ApihubOfferwallSDK\/Sources\/ApihubOfferwallSDK\/Bridge\/BridgeCallNames.swift",
       "kind": "StringLiteral",
-      "offset": 1003,
+      "offset": 1013,
       "length": 19,
       "value": "\"v1.onStartMission\""
     },
@@ -4967,6 +4974,13 @@
       "offset": 959,
       "length": 5,
       "value": "false"
+    },
+    {
+      "filePath": "\/Users\/apihub-macmini\/actions-runner\/_work\/apihub-offerwall-sdk\/apihub-offerwall-sdk\/ios\/ApihubOfferwallSDK\/Sources\/ApihubOfferwallSDK\/Bridge\/BridgeHandler.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3922,
+      "length": 2,
+      "value": "50"
     },
     {
       "filePath": "\/Users\/apihub-macmini\/actions-runner\/_work\/apihub-offerwall-sdk\/apihub-offerwall-sdk\/ios\/ApihubOfferwallSDK\/Sources\/ApihubOfferwallSDK\/Bridge\/BridgeJSON.swift",
@@ -5126,8 +5140,8 @@
       "filePath": "\/Users\/apihub-macmini\/actions-runner\/_work\/apihub-offerwall-sdk\/apihub-offerwall-sdk\/ios\/ApihubOfferwallSDK\/Sources\/ApihubOfferwallSDK\/Bridge\/BridgeScriptSource.swift",
       "kind": "StringLiteral",
       "offset": 474,
-      "length": 5471,
-      "value": "\"\/*\n * window.ApihubOfferwall — 브리지 v2 (docs\/브리지_v2_규약.md §6)\n *\n * 네이티브(Android · iOS)가 document start 에 주입한다. 이 파일은 양쪽이 같은 내용을 번들한다.\n * 자리표시자 \"__SDK_VERSION__\" · \"__PLATFORM__\" 은 네이티브가 JSON 문자열로 바꿔 넣는다.\n *\n * Android: 요청 → window.ApihubOfferwallNative.postMessage(json), 응답 ← ApihubOfferwallNative 'message' 이벤트\n * iOS:     요청 → webkit.messageHandlers.ApihubOfferwallNative.postMessage(json) 의 반환 Promise 가 곧 응답\n * 이벤트(네이티브 → 웹)는 양쪽 다 window.ApihubOfferwall.__dispatch(json)\n *\/\n(function () {\n  'use strict';\n  if (window.ApihubOfferwall && window.ApihubOfferwall.bridgeVersion >= 2) return;\n\n  var TIMEOUT_MS = 3000;\n  \/\/ 메서드별 응답 한도(규약 §2-2). getAdId 는 첫 조회가 Play 서비스 바인딩 · ATT 상태 확인을 거쳐 3초를 넘을 수 있다 —\n  \/\/ 네이티브는 8초 안에 반드시 답하고, 웹은 이 한도까지 기다린다. 없는 메서드는 TIMEOUT_MS.\n  var METHOD_TIMEOUT_MS = Object.create(null);\n  METHOD_TIMEOUT_MS.getAdId = 10000;\n  var seq = 0;\n  var pending = Object.create(null);\n  var handlers = Object.create(null);\n  var androidListenerAttached = false;\n\n  function nativeAndroid() {\n    var n = window.ApihubOfferwallNative;\n    return n && typeof n.postMessage === 'function' ? n : null;\n  }\n  function nativeIos() {\n    var w = window.webkit;\n    var h = w && w.messageHandlers && w.messageHandlers.ApihubOfferwallNative;\n    return h && typeof h.postMessage === 'function' ? h : null;\n  }\n\n  function dispatch(json) {\n    var msg;\n    try { msg = typeof json === 'string' ? JSON.parse(json) : json; } catch (e) { return; }\n    if (!msg || typeof msg !== 'object') return;\n\n    if (typeof msg.requestId === 'string') {\n      var p = pending[msg.requestId];\n      if (!p) return;                       \/\/ 타임아웃 뒤 늦게 온 응답 — 버린다\n      delete pending[msg.requestId];\n      clearTimeout(p.timer);\n      if (msg.ok === true) p.resolve(msg.result === undefined ? {} : msg.result);\n      else p.reject(msg.error && typeof msg.error === 'object' ? msg.error : { code: 'FAILED', message: '형식이 틀린 응답' });\n      return;\n    }\n    if (typeof msg.event === 'string') {\n      var list = handlers[msg.event];\n      if (!list) return;\n      for (var i = 0; i < list.length; i++) {\n        try { list[i](msg.payload === undefined ? {} : msg.payload); } catch (e) { \/* 핸들러 하나가 나머지를 막지 않는다 *\/ }\n      }\n    }\n  }\n\n  function send(json) {\n    var a = nativeAndroid();\n    if (a) {\n      if (!androidListenerAttached && typeof a.addEventListener === 'function') {\n        a.addEventListener('message', function (e) { dispatch(e.data); });\n        androidListenerAttached = true;\n      }\n      a.postMessage(json);\n      return true;\n    }\n    var i = nativeIos();\n    if (i) {\n      var r = i.postMessage(json);                 \/\/ WKScriptMessageHandlerWithReply → Promise\n      if (r && typeof r.then === 'function') {\n        r.then(function (reply) { dispatch(reply); }, function (err) {\n          \/\/ 네이티브가 reply 대신 오류로 끝낸 경우 — 규약상 없지만 방어\n          dispatch({ requestId: JSON.parse(json).requestId, ok: false, error: { code: 'FAILED', message: String(err) } });\n        });\n      }\n      return true;\n    }\n    return false;\n  }\n\n  var bridge = {\n    sdkVersion: \"__SDK_VERSION__\",\n    bridgeVersion: 2,\n    platform: \"__PLATFORM__\",\n\n    call: function (method, params) {\n      var requestId = 'r-' + Date.now() + '-' + (++seq);\n      var payload;\n      try {\n        payload = JSON.stringify({ requestId: requestId, method: String(method), params: params && typeof params === 'object' ? params : {} });\n      } catch (e) {\n        return Promise.reject({ code: 'INVALID_PARAMS', message: 'params 를 JSON 으로 만들 수 없다' });\n      }\n      var limit = METHOD_TIMEOUT_MS[String(method)] || TIMEOUT_MS;\n      return new Promise(function (resolve, reject) {\n        var timer = setTimeout(function () {\n          delete pending[requestId];\n          reject({ code: 'TIMEOUT', message: '네이티브 응답 없음 (' + limit + 'ms)' });\n        }, limit);\n        pending[requestId] = { resolve: resolve, reject: reject, timer: timer };\n        var sent;\n        try { sent = send(payload); } catch (e) { sent = e; }\n        if (sent !== true) {\n          delete pending[requestId];\n          clearTimeout(timer);\n          reject(sent === false\n            ? { code: 'BRIDGE_UNAVAILABLE', message: '네이티브 채널이 없다' }\n            : { code: 'FAILED', message: String(sent) });\n        }\n      });\n    },\n\n    on: function (event, handler) {\n      if (typeof event !== 'string' || typeof handler !== 'function') return;\n      (handlers[event] = handlers[event] || []).push(handler);\n    },\n\n    off: function (event, handler) {\n      var list = handlers[event];\n      if (!list) return;\n      for (var i = list.length - 1; i >= 0; i--) if (list[i] === handler) list.splice(i, 1);\n    },\n\n    \/** 네이티브 전용. 웹이 부르지 않는다. *\/\n    __dispatch: dispatch\n  };\n\n  try {\n    Object.defineProperty(window, 'ApihubOfferwall', { value: Object.freeze(bridge), writable: false, configurable: false, enumerable: true });\n  } catch (e) {\n    window.ApihubOfferwall = bridge;\n  }\n})();\""
+      "length": 5552,
+      "value": "\"\/*\n * window.ApihubOfferwall — 브리지 v2 (docs\/브리지_v2_규약.md §6)\n *\n * 네이티브(Android · iOS)가 document start 에 주입한다. 이 파일은 양쪽이 같은 내용을 번들한다.\n * 자리표시자 \"__SDK_VERSION__\" · \"__PLATFORM__\" 은 네이티브가 JSON 문자열로 바꿔 넣는다.\n *\n * Android: 요청 → window.ApihubOfferwallNative.postMessage(json), 응답 ← ApihubOfferwallNative 'message' 이벤트\n * iOS:     요청 → webkit.messageHandlers.ApihubOfferwallNative.postMessage(json) 의 반환 Promise 가 곧 응답\n * 이벤트(네이티브 → 웹)는 양쪽 다 window.ApihubOfferwall.__dispatch(json)\n *\/\n(function () {\n  'use strict';\n  if (window.ApihubOfferwall && window.ApihubOfferwall.bridgeVersion >= 2) return;\n\n  var TIMEOUT_MS = 3000;\n  \/\/ 메서드별 응답 한도(규약 §2-2). getAdId 는 첫 조회가 Play 서비스 바인딩 · ATT 상태 확인을 거쳐 3초를 넘을 수 있다 —\n  \/\/ 네이티브는 8초 안에 반드시 답하고, 웹은 이 한도까지 기다린다. 없는 메서드는 TIMEOUT_MS. haptic(개정 6)은 즉시 답하는 호출이라 표에 없다 — 기본 3초.\n  var METHOD_TIMEOUT_MS = Object.create(null);\n  METHOD_TIMEOUT_MS.getAdId = 10000;\n  var seq = 0;\n  var pending = Object.create(null);\n  var handlers = Object.create(null);\n  var androidListenerAttached = false;\n\n  function nativeAndroid() {\n    var n = window.ApihubOfferwallNative;\n    return n && typeof n.postMessage === 'function' ? n : null;\n  }\n  function nativeIos() {\n    var w = window.webkit;\n    var h = w && w.messageHandlers && w.messageHandlers.ApihubOfferwallNative;\n    return h && typeof h.postMessage === 'function' ? h : null;\n  }\n\n  function dispatch(json) {\n    var msg;\n    try { msg = typeof json === 'string' ? JSON.parse(json) : json; } catch (e) { return; }\n    if (!msg || typeof msg !== 'object') return;\n\n    if (typeof msg.requestId === 'string') {\n      var p = pending[msg.requestId];\n      if (!p) return;                       \/\/ 타임아웃 뒤 늦게 온 응답 — 버린다\n      delete pending[msg.requestId];\n      clearTimeout(p.timer);\n      if (msg.ok === true) p.resolve(msg.result === undefined ? {} : msg.result);\n      else p.reject(msg.error && typeof msg.error === 'object' ? msg.error : { code: 'FAILED', message: '형식이 틀린 응답' });\n      return;\n    }\n    if (typeof msg.event === 'string') {\n      var list = handlers[msg.event];\n      if (!list) return;\n      for (var i = 0; i < list.length; i++) {\n        try { list[i](msg.payload === undefined ? {} : msg.payload); } catch (e) { \/* 핸들러 하나가 나머지를 막지 않는다 *\/ }\n      }\n    }\n  }\n\n  function send(json) {\n    var a = nativeAndroid();\n    if (a) {\n      if (!androidListenerAttached && typeof a.addEventListener === 'function') {\n        a.addEventListener('message', function (e) { dispatch(e.data); });\n        androidListenerAttached = true;\n      }\n      a.postMessage(json);\n      return true;\n    }\n    var i = nativeIos();\n    if (i) {\n      var r = i.postMessage(json);                 \/\/ WKScriptMessageHandlerWithReply → Promise\n      if (r && typeof r.then === 'function') {\n        r.then(function (reply) { dispatch(reply); }, function (err) {\n          \/\/ 네이티브가 reply 대신 오류로 끝낸 경우 — 규약상 없지만 방어\n          dispatch({ requestId: JSON.parse(json).requestId, ok: false, error: { code: 'FAILED', message: String(err) } });\n        });\n      }\n      return true;\n    }\n    return false;\n  }\n\n  var bridge = {\n    sdkVersion: \"__SDK_VERSION__\",\n    bridgeVersion: 2,\n    platform: \"__PLATFORM__\",\n\n    call: function (method, params) {\n      var requestId = 'r-' + Date.now() + '-' + (++seq);\n      var payload;\n      try {\n        payload = JSON.stringify({ requestId: requestId, method: String(method), params: params && typeof params === 'object' ? params : {} });\n      } catch (e) {\n        return Promise.reject({ code: 'INVALID_PARAMS', message: 'params 를 JSON 으로 만들 수 없다' });\n      }\n      var limit = METHOD_TIMEOUT_MS[String(method)] || TIMEOUT_MS;\n      return new Promise(function (resolve, reject) {\n        var timer = setTimeout(function () {\n          delete pending[requestId];\n          reject({ code: 'TIMEOUT', message: '네이티브 응답 없음 (' + limit + 'ms)' });\n        }, limit);\n        pending[requestId] = { resolve: resolve, reject: reject, timer: timer };\n        var sent;\n        try { sent = send(payload); } catch (e) { sent = e; }\n        if (sent !== true) {\n          delete pending[requestId];\n          clearTimeout(timer);\n          reject(sent === false\n            ? { code: 'BRIDGE_UNAVAILABLE', message: '네이티브 채널이 없다' }\n            : { code: 'FAILED', message: String(sent) });\n        }\n      });\n    },\n\n    on: function (event, handler) {\n      if (typeof event !== 'string' || typeof handler !== 'function') return;\n      (handlers[event] = handlers[event] || []).push(handler);\n    },\n\n    off: function (event, handler) {\n      var list = handlers[event];\n      if (!list) return;\n      for (var i = list.length - 1; i >= 0; i--) if (list[i] === handler) list.splice(i, 1);\n    },\n\n    \/** 네이티브 전용. 웹이 부르지 않는다. *\/\n    __dispatch: dispatch\n  };\n\n  try {\n    Object.defineProperty(window, 'ApihubOfferwall', { value: Object.freeze(bridge), writable: false, configurable: false, enumerable: true });\n  } catch (e) {\n    window.ApihubOfferwall = bridge;\n  }\n})();\""
     },
     {
       "filePath": "\/Users\/apihub-macmini\/actions-runner\/_work\/apihub-offerwall-sdk\/apihub-offerwall-sdk\/ios\/ApihubOfferwallSDK\/Sources\/ApihubOfferwallSDK\/Internal\/DeviceSignals.swift",
@@ -5820,7 +5834,7 @@
       "kind": "StringLiteral",
       "offset": 212,
       "length": 14,
-      "value": "\"1.0.0-beta.2\""
+      "value": "\"1.0.0-beta.3\""
     },
     {
       "filePath": "\/Users\/apihub-macmini\/actions-runner\/_work\/apihub-offerwall-sdk\/apihub-offerwall-sdk\/ios\/ApihubOfferwallSDK\/Sources\/ApihubOfferwallSDK\/SdkVersion.swift",
