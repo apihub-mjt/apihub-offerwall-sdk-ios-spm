@@ -2,12 +2,25 @@
 // swift-compiler-version: Apple Swift version 6.3.3 effective-5.10 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)
 // swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name ApihubOfferwallSDK
 // swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.3
+import AVFoundation
 import AdSupport
 import AppTrackingTransparency
+import CoreGraphics
+import CoreLocation
 import Darwin
+import EventKit
+import EventKitUI
 import Foundation
+import ImageIO
+import LocalAuthentication
+import Network
+import Photos
+import PhotosUI
+import QuickLook
+import Security
 import Swift
 import UIKit
+import UserNotifications
 import WebKit
 import _Concurrency
 import _StringProcessing
@@ -108,6 +121,8 @@ public protocol ApihubDialogPresenter : AnyObject {
   final public func close()
   final public func setDialogStyle(_ style: ApihubOfferwallSDK.ApihubDialogStyle?)
   final public func setDialogPresenter(_ presenter: (any ApihubOfferwallSDK.ApihubDialogPresenter)?)
+  final public func setHostUserInfo(nickname: Swift.String?, ageRange: Swift.String?)
+  final public func setHostCapabilities(renewSession: Swift.Bool, rewardedAd: Swift.Bool)
   @objc deinit
 }
 public protocol ApihubOfferwallListener : AnyObject {
@@ -115,12 +130,31 @@ public protocol ApihubOfferwallListener : AnyObject {
   @_Concurrency.MainActor func onClosed(eventId: Swift.String, reason: ApihubOfferwallSDK.ApihubCloseReason)
   @_Concurrency.MainActor func onError(eventId: Swift.String, code: ApihubOfferwallSDK.ApihubErrorCode, message: Swift.String)
   @_Concurrency.MainActor func onMissionStarted(eventId: Swift.String, offerId: Swift.String?, url: Swift.String)
+  @_Concurrency.MainActor func onWebEvent(eventId: Swift.String, event: Swift.String, name: Swift.String?, payloadJson: Swift.String?)
+  @_Concurrency.MainActor func onAnalyticsEvent(eventId: Swift.String, name: Swift.String, paramsJson: Swift.String?)
+  @_Concurrency.MainActor func onSessionRenewRequested(eventId: Swift.String, reason: Swift.String?, completion: @escaping (Swift.String?) -> Swift.Void)
+  @_Concurrency.MainActor func onRewardedAdRequested(eventId: Swift.String, placementId: Swift.String, completion: @escaping (ApihubOfferwallSDK.ApihubRewardedAdResult) -> Swift.Void)
 }
 extension ApihubOfferwallSDK.ApihubOfferwallListener {
   public func onOpened(eventId: Swift.String)
   public func onClosed(eventId: Swift.String, reason: ApihubOfferwallSDK.ApihubCloseReason)
   public func onError(eventId: Swift.String, code: ApihubOfferwallSDK.ApihubErrorCode, message: Swift.String)
   public func onMissionStarted(eventId: Swift.String, offerId: Swift.String?, url: Swift.String)
+  public func onWebEvent(eventId: Swift.String, event: Swift.String, name: Swift.String?, payloadJson: Swift.String?)
+  public func onAnalyticsEvent(eventId: Swift.String, name: Swift.String, paramsJson: Swift.String?)
+  public func onSessionRenewRequested(eventId: Swift.String, reason: Swift.String?, completion: @escaping (Swift.String?) -> Swift.Void)
+  public func onRewardedAdRequested(eventId: Swift.String, placementId: Swift.String, completion: @escaping (ApihubOfferwallSDK.ApihubRewardedAdResult) -> Swift.Void)
+}
+public enum ApihubRewardedAdResult : Swift.String {
+  case rewarded
+  case notRewarded
+  case cancelled
+  case failed
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
 }
 public enum ApihubCloseReason : Swift.String {
   case user
@@ -170,6 +204,9 @@ extension ApihubOfferwallSDK.ApihubDialogType : Swift.RawRepresentable {}
 extension ApihubOfferwallSDK.ApihubEnvironment : Swift.Equatable {}
 extension ApihubOfferwallSDK.ApihubEnvironment : Swift.Hashable {}
 extension ApihubOfferwallSDK.ApihubEnvironment : Swift.RawRepresentable {}
+extension ApihubOfferwallSDK.ApihubRewardedAdResult : Swift.Equatable {}
+extension ApihubOfferwallSDK.ApihubRewardedAdResult : Swift.Hashable {}
+extension ApihubOfferwallSDK.ApihubRewardedAdResult : Swift.RawRepresentable {}
 extension ApihubOfferwallSDK.ApihubCloseReason : Swift.Equatable {}
 extension ApihubOfferwallSDK.ApihubCloseReason : Swift.Hashable {}
 extension ApihubOfferwallSDK.ApihubCloseReason : Swift.RawRepresentable {}

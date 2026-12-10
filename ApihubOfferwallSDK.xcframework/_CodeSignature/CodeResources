@@ -6,7 +6,7 @@
 	<dict>
 		<key>ios-arm64/ApihubOfferwallSDK.framework/ApihubOfferwallSDK</key>
 		<data>
-		NAGaj897SUEYM590HpEyWLDwuvk=
+		D6ew5hlyUUbDM35Aom8bJCr/qB8=
 		</data>
 		<key>ios-arm64/ApihubOfferwallSDK.framework/Headers/ApihubOfferwallSDK-Swift.h</key>
 		<data>
@@ -18,19 +18,19 @@
 		</data>
 		<key>ios-arm64/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/arm64-apple-ios.abi.json</key>
 		<data>
-		x5TXF9RmKgW+4bpBUzHbMeWZhWo=
+		stQaTddT9FTmKsokL+7vm00209U=
 		</data>
 		<key>ios-arm64/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<data>
-		oNm2PqhbR9QClKlvCu4Qu6ILlk8=
+		Nfj+EvYQpAHSnVe392SgFPqcdFE=
 		</data>
 		<key>ios-arm64/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<data>
-		mKWN/3EXKhRnoshAgswnXBlWV0g=
+		yvI5FJV6CEOaa6A+GDQZBCc7nEs=
 		</data>
 		<key>ios-arm64/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<data>
-		oNm2PqhbR9QClKlvCu4Qu6ILlk8=
+		Nfj+EvYQpAHSnVe392SgFPqcdFE=
 		</data>
 		<key>ios-arm64/ApihubOfferwallSDK.framework/Modules/module.modulemap</key>
 		<data>
@@ -38,7 +38,7 @@
 		</data>
 		<key>ios-arm64/ApihubOfferwallSDK.framework/PrivacyInfo.xcprivacy</key>
 		<data>
-		H3BAy57PNSfa0MTWMGtI5g7HGoA=
+		6f9oLMMTPsn6aNR4Y6C22aTwtBM=
 		</data>
 		<key>ios-arm64/dSYMs/ApihubOfferwallSDK.framework.dSYM/Contents/Info.plist</key>
 		<data>
@@ -46,15 +46,15 @@
 		</data>
 		<key>ios-arm64/dSYMs/ApihubOfferwallSDK.framework.dSYM/Contents/Resources/DWARF/ApihubOfferwallSDK</key>
 		<data>
-		CsF7hYSmsdFnn5CthCcB/PbtXyQ=
+		JgSjQXU8Y75xkINHmFWCSkN6dps=
 		</data>
 		<key>ios-arm64/dSYMs/ApihubOfferwallSDK.framework.dSYM/Contents/Resources/Relocations/aarch64/ApihubOfferwallSDK.yml</key>
 		<data>
-		Tz2lRJGpsNyk+uATGyOVkLP5kcY=
+		gYFxN2Azt1HNo6TJQqS8QiJZfkE=
 		</data>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/ApihubOfferwallSDK</key>
 		<data>
-		ddWSocrHMB/GA5+hEzhqh9noAIs=
+		xi26SMzCvmfc55mYtLTO4LBdyG4=
 		</data>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/Headers/ApihubOfferwallSDK-Swift.h</key>
 		<data>
@@ -66,35 +66,35 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		xjP+VihEUlLYjB4sLJQBG84n34Y=
+		wNvBaoiulzh4hJPt+JUCA6svF80=
 		</data>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		5B0tzmo8PhkGumEhfYXQSUMJszk=
+		chTmpl7Ecmp62bLv6U0U7Qm5ZNE=
 		</data>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		LIuHRavW+dxR+r4JbZvIv+omEPM=
+		l1IbaA2STsmLuqWQXYeVQAxpGv4=
 		</data>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		5B0tzmo8PhkGumEhfYXQSUMJszk=
+		chTmpl7Ecmp62bLv6U0U7Qm5ZNE=
 		</data>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		xjP+VihEUlLYjB4sLJQBG84n34Y=
+		wNvBaoiulzh4hJPt+JUCA6svF80=
 		</data>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		UhJn6J8G7jQfR+SKsA79edYvSbM=
+		wC25h9J7FX2YMudIOiwoqs2V8+k=
 		</data>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		I5EgkvR3mbOmWLXNRTfqzlwh0v0=
+		2VE+YB88EFrtBQNC8wbyFdtWXY0=
 		</data>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		UhJn6J8G7jQfR+SKsA79edYvSbM=
+		wC25h9J7FX2YMudIOiwoqs2V8+k=
 		</data>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/Modules/module.modulemap</key>
 		<data>
@@ -102,7 +102,7 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/PrivacyInfo.xcprivacy</key>
 		<data>
-		H3BAy57PNSfa0MTWMGtI5g7HGoA=
+		6f9oLMMTPsn6aNR4Y6C22aTwtBM=
 		</data>
 		<key>ios-arm64_x86_64-simulator/dSYMs/ApihubOfferwallSDK.framework.dSYM/Contents/Info.plist</key>
 		<data>
@@ -110,15 +110,15 @@
 		</data>
 		<key>ios-arm64_x86_64-simulator/dSYMs/ApihubOfferwallSDK.framework.dSYM/Contents/Resources/DWARF/ApihubOfferwallSDK</key>
 		<data>
-		4CKDRfQxO2coLmEDvkc6tmeOxqs=
+		aTY0pr5VGrm2Qkk2fkXSnuHm6DA=
 		</data>
 		<key>ios-arm64_x86_64-simulator/dSYMs/ApihubOfferwallSDK.framework.dSYM/Contents/Resources/Relocations/aarch64/ApihubOfferwallSDK.yml</key>
 		<data>
-		4YhnYWjl3lSn3FQRtXM64zF+uIw=
+		f5qOPErXLSKgBbl3Az04IKdwL5M=
 		</data>
 		<key>ios-arm64_x86_64-simulator/dSYMs/ApihubOfferwallSDK.framework.dSYM/Contents/Resources/Relocations/x86_64/ApihubOfferwallSDK.yml</key>
 		<data>
-		cneJ4MiAOQ0No9KIx9gnm4qCJXE=
+		1i4+1DVX83hrPOWqlVS2WTE4DxM=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -127,7 +127,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			nuNHJyva75zlR3wpfa/oWMXANQf3zldSBuEPc21Xx2E=
+			SwlBx++7twG5NqTpV8IrtJIxQHiC9gRulZvg58grN24=
 			</data>
 		</dict>
 		<key>ios-arm64/ApihubOfferwallSDK.framework/Headers/ApihubOfferwallSDK-Swift.h</key>
@@ -148,28 +148,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			/P1msBOje6EfhJDo+tezVxlqxf0Ako85b/5JCeyS2aE=
+			ZglMoCY8HeA0j6OWBMAWDykktKzqbdKVbnFMzVPMn3U=
 			</data>
 		</dict>
 		<key>ios-arm64/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/arm64-apple-ios.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			BawDBAYt5gSCF9lXR4x1+pHrO45iJBTlIGSqz/qipqs=
+			530KUQZlu8NDMLfU1xnMvvsKlqa+k0InXJrniByZH8I=
 			</data>
 		</dict>
 		<key>ios-arm64/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/arm64-apple-ios.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			5/zNLQMFTBoMbCk9Ae2kGxJi2Wrig1dRyCigJjQTIfE=
+			g9aUIZxG9setwFEImIrfy6PYeVFqatkvYgpg26RyT5M=
 			</data>
 		</dict>
 		<key>ios-arm64/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/arm64-apple-ios.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			BawDBAYt5gSCF9lXR4x1+pHrO45iJBTlIGSqz/qipqs=
+			530KUQZlu8NDMLfU1xnMvvsKlqa+k0InXJrniByZH8I=
 			</data>
 		</dict>
 		<key>ios-arm64/ApihubOfferwallSDK.framework/Modules/module.modulemap</key>
@@ -183,7 +183,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			02rmApvNr4q34vnOPQoZPsd7mfKS5XwmtUIZzGyf3bs=
+			RDD9K4AhgMFcFyC6EPIEBc0ks5t6p3GMx/nnOs7gyLY=
 			</data>
 		</dict>
 		<key>ios-arm64/dSYMs/ApihubOfferwallSDK.framework.dSYM/Contents/Info.plist</key>
@@ -197,21 +197,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			qBXKdcWsPGp9ka43yW2mh2y4xslWPnYUhy9aX5XJM4c=
+			E+Roep7J6/3l+n0WTgmo4c8pHyKSFkHEyRQLR19Fvdk=
 			</data>
 		</dict>
 		<key>ios-arm64/dSYMs/ApihubOfferwallSDK.framework.dSYM/Contents/Resources/Relocations/aarch64/ApihubOfferwallSDK.yml</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			B4dGdKv3IjTxvzRPvzCgFFHLa9W94BhMXwF2X05+Mtw=
+			yDLjklxeV4YlSR5J4vmTmxK8pxjG6EAHEc46eMdb678=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/ApihubOfferwallSDK</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Upjmi2CNDmZ+GOJcC2fINoAwOLv171H1p/Ja9VScV74=
+			rM0LkZuNqxAxBbA6ohLC0baR8SnWeZoNp2nUlP1pyPw=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/Headers/ApihubOfferwallSDK-Swift.h</key>
@@ -232,56 +232,56 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			PWZyLX9Kxqa8r1J64n7yADt0D0uBi2LHw9m0mc48zEI=
+			J8x7fHkz9uv0jfhbSK8h514llISWJUDxPlzhpvpQJQE=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			f3ADm9dI1haw/wiqiJee16arytlYT+fTK4AtOmoVr3s=
+			j4nq8/oUMHjtR14BBB8kGInUPTNYimwduZXUMmkNdbg=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			/KbDAjtXKFm5iTyRQBKc2HREtHGfUpCk2bOmyule/Ao=
+			QNJOw3H9+EBtDozBbDNLLCi4pqczU4lRMdQaWnCXHDQ=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			f3ADm9dI1haw/wiqiJee16arytlYT+fTK4AtOmoVr3s=
+			j4nq8/oUMHjtR14BBB8kGInUPTNYimwduZXUMmkNdbg=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			PWZyLX9Kxqa8r1J64n7yADt0D0uBi2LHw9m0mc48zEI=
+			J8x7fHkz9uv0jfhbSK8h514llISWJUDxPlzhpvpQJQE=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			3SQyaUjFQKj8Anqu4Cxr5kNXLX35boJzKn9qwp6cyxE=
+			Ua23AqpgXb+0yolW/W8QUWPYwV0MkX2FJYSDeK4Bb3I=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			OAOdPuxz0snKNJC22ERf7F91grIqvNmJq5sJxqmvnV0=
+			WErcadA7aXC1k/U6ChMZF6k1CwfN/JJihp0m4Kx+Vf8=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/Modules/ApihubOfferwallSDK.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			3SQyaUjFQKj8Anqu4Cxr5kNXLX35boJzKn9qwp6cyxE=
+			Ua23AqpgXb+0yolW/W8QUWPYwV0MkX2FJYSDeK4Bb3I=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/ApihubOfferwallSDK.framework/Modules/module.modulemap</key>
@@ -295,7 +295,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			02rmApvNr4q34vnOPQoZPsd7mfKS5XwmtUIZzGyf3bs=
+			RDD9K4AhgMFcFyC6EPIEBc0ks5t6p3GMx/nnOs7gyLY=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/dSYMs/ApihubOfferwallSDK.framework.dSYM/Contents/Info.plist</key>
@@ -309,21 +309,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			W4kKZlCub+SlmOSLR9E0dGYzIMM/jJg4D/i8b9WcI6o=
+			GH0oa9p7MoomSqOjFatk8eRUKyTsQqYlXn0xc23jK7s=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/dSYMs/ApihubOfferwallSDK.framework.dSYM/Contents/Resources/Relocations/aarch64/ApihubOfferwallSDK.yml</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			4y5xuoXvO9SrgPPBiIvSRj51WKS++TNTlzNyucZNhJk=
+			QAeXe6RwtkuZHizZKoyJFxYtSJ7/6yNcDgwn5jcCxd8=
 			</data>
 		</dict>
 		<key>ios-arm64_x86_64-simulator/dSYMs/ApihubOfferwallSDK.framework.dSYM/Contents/Resources/Relocations/x86_64/ApihubOfferwallSDK.yml</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			73xWtdtpuNG8uiEDF33gyrAhtUW2Ix0SOwFK3WwTGmQ=
+			y+RPz8uQ156NWbJSX3o0ZeBhRZx/5LesURJlXCUqU18=
 			</data>
 		</dict>
 	</dict>
